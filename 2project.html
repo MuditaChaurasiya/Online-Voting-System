@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Voting System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #121212;
+            color: #f1f1f1;
+        }
+        header {
+            background-color: #1f1f1f;
+            color: #fff;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        nav a {
+            color: #fff;
+            margin-left: 20px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: #00ffcc;
+        }
+        .hero {
+            text-align: center;
+            padding: 50px;
+            background: linear-gradient(120deg, #232526, #414345);
+        }
+        .hero img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            transition: transform 0.3s;
+        }
+        .hero img:hover {
+            transform: scale(1.1);
+        }
+        .hero-text {
+            margin: 20px auto;
+            max-width: 600px;
+        }
+        .vote-btn {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #00cc99;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        .vote-btn:hover {
+            background-color: #00a380;
+        }
+        section {
+            padding: 40px;
+        }
+        .form-section, .candidate-section, .result-section {
+            display: none;
+        }
+        .form-section.active, .candidate-section.active, .result-section.active {
+            display: block;
+        }
+        .form-section form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: #1e1e1e;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 500px;
+            margin: auto;
+            box-shadow: 0 0 15px rgba(0,0,0,0.3);
+        }
+        form input, form select {
+            margin: 10px 0;
+            padding: 10px;
+            width: 100%;
+            border: none;
+            border-radius: 5px;
+            background: #333;
+            color: #fff;
+        }
+        form input:focus, form select:focus {
+            outline: 2px solid #00cc99;
+        }
+        .candidates {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .candidate {
+            border: 1px solid #444;
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px;
+            transition: transform 0.3s;
+            width: 350px;
+            background: #2c2c2c;
+        }
+        .candidate:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(0,0,0,0.5);
+        }
+        .candidate img {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+        }
+        .result-bar {
+            margin-top: 20px;
+            background: #333;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .result-fill {
+            height: 30px;
+            background: #00cc99;
+            color: white;
+            text-align: center;
+            line-height: 30px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo"><i class="fa-solid fa-check-to-slot"></i> VoteNow</div>
+        <nav>
+            <a href="#home" onclick="showSection('home')">Home</a>
+            <a href="#register" onclick="showSection('register')">Vote</a>
+            <a href="#candidates" onclick="showSection('candidates')">Candidates</a>
+            <a href="#results" onclick="showSection('results')">Results</a>
+        </nav>
+    </header>
+
+    <section id="home" class="hero active">
+        <img src="https://img.freepik.com/vecteurs-premium/illustration-vote-vectorielle-mains-humaines-bulletin-vote-boite-vote-isolee-fond-blanc-style-griffonnage-dessine-main-bon-pour-banniere-pancarte-affiche-flayer-conception-publicitaire-etc_191504-1185.jpg?w=1380" alt="Voting Image">
+        <div class="hero-text">
+            <h1>Welcome to the Online Voting System</h1>
+            <p>Make your voice heard. Register, vote, and shape the future!</p>
+            <button class="vote-btn" onclick="showSection('register')">Vote Now</button>
+        </div>
+    </section>
+
+    <section id="register" class="form-section">
+        <h2 style="text-align:center;">Registration Form</h2>
+        <form id="registrationForm">
+            <input type="text" placeholder="Full Name" required>
+            <input type="email" placeholder="Email" required>
+            <input type="text" placeholder="Voter ID" required>
+            <input type="date" required>
+            <select required>
+                <option value="">Select State</option>
+                <option value="Andhra Pradesh">Andhra Pradesh</option>
+                <option value="Delhi">Delhi</option>
+                <option value="Karnataka">Karnataka</option>
+                <option value="Maharashtra">Maharashtra</option>
+                <option value="Tamil Nadu">Tamil Nadu</option>
+            </select>
+            <button class="vote-btn" type="submit">Submit</button>
+        </form>
+    </section>
+
+    <section id="candidates" class="candidate-section">
+        <h2 style="text-align:center;">Choose Your Candidate</h2>
+        <div class="candidates">
+            <div class="candidate">
+                <img src="https://artworkbird.co.in/wp-content/uploads/2023/07/bjp-background-hd-png-1024x1024.png" alt=" BJP ">
+                <h3> BJP </h3>
+                <button class="vote-btn" onclick="castVote('A')">Vote</button>
+            </div>
+            <div class="candidate">
+                <img src="https://tse3.mm.bing.net/th/id/OIP.ClxD3gfAatopma-BMJvdAgHaHa?pid=Api&P=0&h=180" alt=" BSP ">
+                <h3> BSP </h3>
+                <button class="vote-btn" onclick="castVote('B')">Vote</button>
+            </div>
+            <div class="candidate">
+                <img src="https://3.bp.blogspot.com/-CCP2hnz3F04/Tu9LQQ3YC8I/AAAAAAAAD0U/-2dTi1QW4lI/s1600/samajwadi_party_logo.png" alt="SAMAJWADI PARTY">
+                <h3> SAMAJWADI PARTY</h3>
+                <button class="vote-btn" onclick="castVote('C')">Vote</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="results" class="result-section">
+        <h2 style="text-align:center;">Voting Results</h2>
+        <div id="resultDisplay">
+            <div>
+                <p>Candidate A</p>
+                <div class="result-bar"><div class="result-fill" id="resultA" style="width: 0%">0%</div></div>
+            </div>
+            <div>
+                <p>Candidate B</p>
+                <div class="result-bar"><div class="result-fill" id="resultB" style="width: 0%">0%</div></div>
+            </div>
+            <div>
+                <p>Candidate C</p>
+                <div class="result-bar"><div class="result-fill" id="resultC" style="width: 0%">0%</div></div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        let votes = { A: 0, B: 0, C: 0 };
+
+        function showSection(section) {
+            document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById(section)?.classList.add('active');
+        }
+
+        function castVote(candidate) {
+            votes[candidate]++;
+            updateResults();
+            showSection('results');
+        }
+
+        function updateResults() {
+            const totalVotes = votes.A + votes.B + votes.C;
+            const percent = c => totalVotes === 0 ? 0 : Math.round((votes[c] / totalVotes) * 100);
+
+            document.getElementById('resultA').style.width = percent('A') + '%';
+            document.getElementById('resultA').textContent = percent('A') + '%';
+
+            document.getElementById('resultB').style.width = percent('B') + '%';
+            document.getElementById('resultB').textContent = percent('B') + '%';
+
+            document.getElementById('resultC').style.width = percent('C') + '%';
+            document.getElementById('resultC').textContent = percent('C') + '%';
+        }
+
+        document.getElementById('registrationForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            showSection('candidates');
+        });
+
+        document.addEventListener('DOMContentLoaded', () => showSection('home'));
+    </script>
+</body>
+</html>
